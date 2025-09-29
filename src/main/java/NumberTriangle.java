@@ -88,8 +88,39 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
-        // TODO implement this method
-        return -1;
+        if (path == null || path.equals("")) {
+            return this.getRoot();
+        }
+        char next;
+        NumberTriangle temp = this;
+        while (path.length() != 1) {
+            next = path.charAt(0);
+            path = path.substring(1);
+            if (next == 'l'){
+                System.out.println(temp.root);
+                temp = temp.left;
+            }
+            else if (next == 'r'){
+                temp = temp.right;
+            }
+        }
+        if (path.length() == 1) {
+            char ch = path.charAt(0);
+
+            if (ch == 'l'){
+                System.out.println("test2");
+                if (temp.left != null){
+                    temp = temp.left;}
+            }
+            else if (ch == 'r'){
+                System.out.println("test");
+                if (temp.right != null){
+                    temp = temp.right;}
+            }
+        }
+
+        return temp.getRoot();
+
     }
 
     /** Read in the NumberTriangle structure from a file.
