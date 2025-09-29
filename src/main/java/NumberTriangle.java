@@ -110,22 +110,52 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
 
-        // TODO define any variables that you want to use to store things
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
         NumberTriangle top = null;
 
         String line = br.readLine();
+
+        NumberTriangle [] triangle = new NumberTriangle[1];
+        NumberTriangle [] nextTriangle =  new NumberTriangle[2];
+
         while (line != null) {
+            String nextLine = br.readLine();
 
             // remove when done; this line is included so running starter code prints the contents of the file
             System.out.println(line);
 
-            // TODO process the line
+            String[] numberStrings = line.split(" ");
+            String[] nextNumberStrings = new String[]{};
 
+
+            if (nextLine != null) {
+                nextNumberStrings = (nextLine).split(" ");
+                nextTriangle = new NumberTriangle[nextNumberStrings.length];
+                for (int i = 0; i < nextTriangle.length; i++) {
+                    nextTriangle[i] = new NumberTriangle(Integer.parseInt(nextNumberStrings[i]));
+                }
+            }
+
+            if (triangle.length < 2) {
+                for (int i = 0 ; i<=numberStrings.length-1; i++){
+                    triangle[i] = new NumberTriangle(Integer.parseInt(numberStrings[i]));
+                }
+            }
+
+            for (int i = 0 ; i<=triangle.length-1; i++){
+                if (nextTriangle.length > i+1){
+                    triangle[i].setLeft(nextTriangle[i]);
+                    triangle[i].setRight(nextTriangle[i+1]);}
+                if (triangle.length == 1){
+                    top = triangle[0];
+                }
+            }
+
+            triangle = nextTriangle;
             //read the next line
-            line = br.readLine();
+            line = nextLine;
         }
         br.close();
         return top;
